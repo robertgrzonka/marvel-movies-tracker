@@ -1,12 +1,28 @@
 import { Badge, TagBadge } from "@/components/Badge";
+import {
+  isTitleWatchableNow,
+  premiereTooltipFromISO,
+} from "@/utils/releaseEligibility";
 import { formatApproxMinutes } from "@/utils/progress";
 import type { McuTitle, McuTitleEnrichment, TitleProgress } from "@/types/mcu";
 import type { ReactNode } from "react";
+
+function resolveCardSurfaceBlurb(
+  title: McuTitle,
+  enrichment?: McuTitleEnrichment,
+): string {
+  const n = title.notes?.trim();
+  if (n) return n;
+  const plot = enrichment?.overviewSnippet?.trim();
+  if (plot) return plot;
+  return title.whyEssential?.trim() ?? "";
+}
 
 export function TitleCard(props: {
   title: McuTitle;
   enrichment?: McuTitleEnrichment;
   progress: TitleProgress;
+  onOpenDetails: () => void;
   onToggleWatched: () => void;
   onToggleRewatch: () => void;
   onToggleFavorite: () => void;
@@ -15,6 +31,7 @@ export function TitleCard(props: {
     title,
     enrichment,
     progress,
+    onOpenDetails,
     onToggleWatched,
     onToggleRewatch,
     onToggleFavorite,
@@ -34,6 +51,15 @@ export function TitleCard(props: {
       ? `Road #${title.recommendedOrder}`
       : "Off-path title";
 
+  const watchableNow = isTitleWatchableNow(title);
+  const cardBlurb = resolveCardSurfaceBlurb(title, enrichment);
+  const watchedHint =
+    !progress.watched && !watchableNow
+      ? title.releaseDateISO
+        ? premiereTooltipFromISO(title.releaseDateISO) ?? "Not released yet"
+        : "Not released yet"
+      : undefined;
+
   return (
     <article
       className={`group flex h-full w-full min-h-0 flex-col rounded-2xl border bg-[var(--color-dd-surface)]/70 shadow-lg shadow-black/25 ring-1 ring-white/5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--color-dd-accent)]/45 hover:ring-[var(--color-dd-accent)]/25 ${
@@ -42,7 +68,19 @@ export function TitleCard(props: {
           : "border-[var(--color-dd-border)]"
       }`}
     >
-      <div className="flex min-h-0 flex-1 flex-col gap-0 sm:flex-row sm:flex-nowrap">
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label={`Show details — ${title.title}`}
+        onClick={onOpenDetails}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpenDetails();
+          }
+        }}
+        className="flex min-h-0 cursor-pointer flex-1 flex-col gap-0 rounded-t-2xl outline-none outline-offset-8 focus-visible:ring-2 focus-visible:ring-[var(--color-dd-accent)]/90 sm:flex-row sm:flex-nowrap"
+      >
         {poster ? (
           <div className="relative aspect-[2/3] w-full shrink-0 overflow-hidden rounded-t-2xl bg-zinc-900 sm:w-28 sm:rounded-l-2xl sm:rounded-tr-none">
             <img
@@ -56,60 +94,65 @@ export function TitleCard(props: {
           </div>
         ) : null}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col p-4">
-          <header className="flex min-w-0 items-start gap-3">
-            <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-              <Badge variant="importance" importance={title.importance} />
-              <Badge variant="type" kind={title.type} />
-              <Badge
-                variant="doomsday"
-                relevance={title.doomsdayRelevance}
-              />
-            </div>
-            <div
-              role="group"
-              aria-label={`MCU phase ${enrichment?.phase ?? title.phase}`}
-              className="shrink-0 rounded-md border border-zinc-700/50 bg-black/30 px-2 py-1 text-center"
-            >
-              <span
-                aria-hidden
-                className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500"
+          <div className="min-w-0 shrink-0">
+            <header className="flex min-w-0 items-start gap-3">
+              <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+                <Badge variant="importance" importance={title.importance} />
+                <Badge variant="type" kind={title.type} />
+                <Badge
+                  variant="doomsday"
+                  relevance={title.doomsdayRelevance}
+                />
+              </div>
+              <div
+                role="group"
+                aria-label={`MCU phase ${enrichment?.phase ?? title.phase}`}
+                className="shrink-0 rounded-md border border-zinc-700/50 bg-black/30 px-2 py-1 text-center"
               >
-                Phase
-              </span>
-              <span
-                aria-hidden
-                className="font-display text-sm font-bold tabular-nums text-zinc-100"
-              >
-                {enrichment?.phase ?? title.phase}
-              </span>
-            </div>
-          </header>
+                <span
+                  aria-hidden
+                  className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500"
+                >
+                  Phase
+                </span>
+                <span
+                  aria-hidden
+                  className="font-display text-sm font-bold tabular-nums text-zinc-100"
+                >
+                  {enrichment?.phase ?? title.phase}
+                </span>
+              </div>
+            </header>
 
-          <h2 className="font-display mt-3 text-lg font-bold leading-snug text-white sm:text-xl">
-            {title.title}
-          </h2>
-          <p className="mt-1 text-sm text-zinc-400">
-            {title.releaseYear} · {runtime} est. · {pathPosition}
-            {title.isEssentialForDoomsday ? (
-              <>
-                {" "}
-                · <span className="text-amber-300/90">Spine</span>
-              </>
-            ) : null}
-          </p>
-
-          {title.notes ? (
-            <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-              {title.notes}
+            <h2 className="font-display mt-3 text-lg font-bold leading-snug text-white sm:text-xl">
+              {title.title}
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              {title.releaseYear} · {runtime} est. · {pathPosition}
+              {title.isEssentialForDoomsday ? (
+                <>
+                  {" "}
+                  · <span className="text-amber-300/90">Spine</span>
+                </>
+              ) : null}
+              {!watchableNow && !progress.watched ? (
+                <>
+                  {" "}
+                  ·{" "}
+                  <span className="text-amber-200/90">Not released yet</span>
+                </>
+              ) : null}
             </p>
-          ) : enrichment?.overviewSnippet ? (
-            <p className="mt-2 line-clamp-3 text-xs italic leading-relaxed text-zinc-500">
-              MCUAPI: {enrichment.overviewSnippet}…
+          </div>
+
+          {cardBlurb.length > 0 ? (
+            <p className="mt-2 line-clamp-2 min-w-0 text-left text-xs leading-relaxed text-zinc-500">
+              {cardBlurb}
             </p>
           ) : null}
 
           {title.tags.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-auto shrink-0 flex flex-wrap gap-1.5 pt-3">
               {title.tags.slice(0, 6).map((t) => (
                 <TagBadge key={t} tag={t} />
               ))}
@@ -127,12 +170,17 @@ export function TitleCard(props: {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            disabled={!watchableNow && !progress.watched}
+            aria-disabled={!watchableNow && !progress.watched}
             aria-pressed={progress.watched}
+            title={watchedHint}
             onClick={onToggleWatched}
             className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 ${
               progress.watched
                 ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-50"
-                : "border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500"
+                : watchableNow
+                  ? "border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500"
+                  : "cursor-not-allowed border-zinc-800/60 bg-black/20 text-zinc-500 opacity-70"
             }`}
           >
             <span
@@ -145,7 +193,11 @@ export function TitleCard(props: {
               }}
               aria-hidden
             />
-            {progress.watched ? "Watched" : "Mark watched"}
+            {progress.watched
+              ? "Watched"
+              : !watchableNow
+                ? "Coming soon"
+                : "Mark watched"}
           </button>
 
           <button

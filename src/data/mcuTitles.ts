@@ -82,6 +82,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2012,
   type: "movie",
   phase: 1,
+  saga: "Infinity Saga",
   runtimeMinutes: 143,
   importance: "essential",
   tags: ["avengers"],
@@ -89,6 +90,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 1,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt0848228",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=eOrNdBpGMv8",
+  whyEssential:
+    "Defines the MCU ensemble crossover: first Avengers alliance, cosmic stakes via Loki/Chitauri—foundation for Phase 3’s Thanos payoff.",
 },
 {
   id: "iron-man-3-2013",
@@ -152,6 +158,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2015,
   type: "movie",
   phase: 2,
+  saga: "Infinity Saga",
   runtimeMinutes: 141,
   importance: "essential",
   tags: ["avengers","scarlet-witch"],
@@ -159,6 +166,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 2,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt2395427",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=tmeOjFno6Do",
+  whyEssential:
+    "Introduces Vision, Mind Stone, Wanda/Pietro Maximoff seeds, Thor’s Infinity Stone vision beats, plus the fractures that climax in Civil War—and feed Endgame-era dynamics.",
 },
 {
   id: "ant-man-2015",
@@ -264,6 +276,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2018,
   type: "movie",
   phase: 3,
+  saga: "Infinity Saga",
   runtimeMinutes: 149,
   importance: "essential",
   tags: ["avengers","guardians"],
@@ -271,6 +284,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 6,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt4154756",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=6ZfuNTQBHEw",
+  whyEssential:
+    "Thanos obtains the Stones and executes the Snap—non‑negotiable for understanding loss, timelines, stakes, and what every ensemble film after it refers to.",
 },
 {
   id: "ant-man-wasp-2018",
@@ -306,6 +324,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2019,
   type: "movie",
   phase: 3,
+  saga: "Infinity Saga",
   runtimeMinutes: 181,
   importance: "essential",
   tags: ["avengers"],
@@ -313,6 +332,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 7,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt4154796",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+  whyEssential:
+    "Concludes Infinity Saga: restores half the MCU, resets leadership (Cap mantle, Thor trajectory), establishes post-snap PTSD/world state—all prerequisite for Phase 4+ tone.",
 },
 {
   id: "spider-man-far-from-home-2019",
@@ -332,15 +356,22 @@ const RAW_TITLES: McuTitle[] = [{
   id: "wandavision-2021",
   title: "WandaVision",
   releaseYear: 2021,
-  type: "movie",
+  type: "series",
   phase: 4,
+  saga: "Multiverse Saga",
   runtimeMinutes: 350,
+  numberOfEpisodes: 9,
   importance: "essential",
   tags: ["scarlet-witch","multiverse"],
   releaseOrderIndex: 24,
   recommendedOrder: 8,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt9140560",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=sj9J2adcBlM",
+  whyEssential:
+    "Rebuilds Scarlet Witch’s lore and unleashes Chaos Magic / Westview fallout—critical setup for Strange in the Multiverse of Madness tone and later Multiverse repercussions.",
 },
 {
   id: "falcon-winter-soldier-2021",
@@ -362,13 +393,20 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2021,
   type: "series",
   phase: 4,
+  saga: "Multiverse Saga",
   runtimeMinutes: 520,
+  numberOfEpisodes: 12,
   importance: "essential",
   tags: ["loki","multiverse","kang"],
   releaseOrderIndex: 26,
   recommendedOrder: 9,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt9174554",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=nW948Va-l10",
+  whyEssential:
+    "Formalizes branching timelines/TVA bureaucracy and Kang variants—a structural spine Marvel uses for cosmic-scale Multiverse fallout leading into Kang Dynasty/Doom-era beats.",
 },
 {
   id: "what-if-s1-2021",
@@ -432,6 +470,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2021,
   type: "movie",
   phase: 4,
+  saga: "Multiverse Saga",
   runtimeMinutes: 148,
   importance: "essential",
   tags: ["spider-man","multiverse"],
@@ -439,6 +478,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 10,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt10872600",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=yFr92aWu8Ic",
+  whyEssential:
+    "Canonizes large-scale Spider-verse crossings and memory-wipe fallout—MCU’s widest multiversal breach before Strange 2 lays down incursion lore.",
 },
 {
   id: "hawkeye-2021",
@@ -460,6 +504,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2022,
   type: "movie",
   phase: 4,
+  saga: "Multiverse Saga",
   runtimeMinutes: 126,
   importance: "essential",
   tags: ["multiverse","scarlet-witch","x-men"],
@@ -467,6 +512,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 11,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt9410650",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=aWzlQNXin7Y",
+  whyEssential:
+    "Shows America Chavez, sanctioned multiversal hops, Dreamwalking, Darkhold corruption, Illuminati scaffolding—MCU’s playbook for cosmic rules before Secret Wars buildup.",
 },
 {
   id: "moon-knight-2022",
@@ -572,6 +622,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2023,
   type: "movie",
   phase: 5,
+  saga: "Multiverse Saga",
   runtimeMinutes: 124,
   importance: "essential",
   tags: ["multiverse","kang","avengers"],
@@ -579,6 +630,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 12,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt10954600",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=ZlNFpri-Y40",
+  whyEssential:
+    "Elevates Kang the Conqueror + Quantum Realm politics into MCU-wide stakes—Phase 5’s explicit linchpin for multiversal bureaucracy before ensemble climaxes pivot toward Doom-era threats.",
 },
 {
   id: "secret-invasion-2023",
@@ -628,6 +684,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2023,
   type: "movie",
   phase: 5,
+  saga: "Multiverse Saga",
   runtimeMinutes: 105,
   importance: "essential",
   tags: ["multiverse","secret-wars-setup"],
@@ -635,6 +692,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 13,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt10676048",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=wS-qbXeTM54",
+  whyEssential:
+    "Chains Carol, Monica/Teyonah, Kamala synergy with jump-points + post-credits X-office teases—the bridge between Fury’s space arcs and widening mutant-adjacent board for Secret Wars scaffolding.",
 },
 {
   id: "echo-2024",
@@ -656,6 +718,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2024,
   type: "movie",
   phase: 5,
+  saga: "Multiverse Saga",
   runtimeMinutes: 128,
   importance: "essential",
   tags: ["multiverse","x-men","avengers"],
@@ -663,6 +726,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 14,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt62638540",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=73_1biulkYk",
+  whyEssential:
+    "MCU-sanctions Fox-variant characters/TVA antics as canonical—embeds Wolverine-era iconography straight into Avengers-adjacent continuity ahead of sprawling multiversal showdowns.",
 },
 {
   id: "agatha-all-along-2024",
@@ -698,6 +766,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2025,
   type: "movie",
   phase: 5,
+  saga: "Multiverse Saga",
   runtimeMinutes: 126,
   importance: "essential",
   tags: ["thunderbolts","avengers"],
@@ -705,6 +774,11 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 15,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt20969586",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=v-94FXQE4XM",
+  whyEssential:
+    "Crystallizes the Avengers-adjacent “grey ops” roster (Yelena, Bucky, Walker, Ghost, Bob) confronting political/multiversal fallout—MCU’s prelude bench before Phase 6 team-ups.",
 },
 {
   id: "fantastic-four-first-steps-2025",
@@ -712,6 +786,7 @@ const RAW_TITLES: McuTitle[] = [{
   releaseYear: 2025,
   type: "movie",
   phase: 5,
+  saga: "Multiverse Saga",
   runtimeMinutes: 125,
   importance: "essential",
   tags: ["fantastic-four","doctor-doom"],
@@ -719,19 +794,48 @@ const RAW_TITLES: McuTitle[] = [{
   recommendedOrder: 16,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt10676052",
+  trailerUrl:
+    "https://www.youtube.com/watch?v=ZwXyN6hQk8Q",
+  whyEssential:
+    "Canon MCU debut for the FF family dynamics plus Doctor Doom groundwork—explicit spine leading into Avengers: Doomsday’s multiversal escalation.",
+},
+{
+  id: "spider-man-brand-new-day-2026",
+  title: "Spider-Man: Brand New Day",
+  releaseYear: 2026,
+  releaseDateISO: "2026-07-31",
+  type: "movie",
+  phase: 6,
+  saga: "Multiverse Saga",
+  importance: "essential",
+  tags: ["spider-man","multiverse","avengers"],
+  releaseOrderIndex: 52,
+  recommendedOrder: 17,
+  doomsdayRelevance: "high",
+  isEssentialForDoomsday: true,
+  imdbId: "tt22084616",
+  notes: "Tom Holland returns · US theatrical July 31, 2026.",
+  whyEssential:
+    "Holland-era Peter resets after NYC exposure fallout—MCU’s mandated street/multiverse bridge tying Spider-mythology into the Phase 6 ensemble gauntlet before Doomsday.",
 },
 {
   id: "avengers-doomsday-2026",
   title: "Avengers: Doomsday",
   releaseYear: 2026,
+  releaseDateISO: "2026-12-18",
   type: "movie",
   phase: 6,
+  saga: "Multiverse Saga",
   importance: "essential",
   tags: ["avengers","doctor-doom","multiverse"],
-  releaseOrderIndex: 52,
-  recommendedOrder: 17,
+  releaseOrderIndex: 53,
+  recommendedOrder: 18,
   doomsdayRelevance: "pillar",
   isEssentialForDoomsday: true,
+  imdbId: "tt21357150",
+  whyEssential:
+    "Purpose-built climax for Marvel’s Doom-centric multiversal war—everything on this roadmap funnels narrative weight into Avengers: Doomsday as the marquee Phase 6 event.",
 },
 {
   id: "blade-forthcoming",
@@ -741,7 +845,7 @@ const RAW_TITLES: McuTitle[] = [{
   phase: 6,
   importance: "optional",
   tags: ["multiverse"],
-  releaseOrderIndex: 53,
+  releaseOrderIndex: 54,
   recommendedOrder: null,
   doomsdayRelevance: "supporting",
   isEssentialForDoomsday: false,
@@ -755,7 +859,7 @@ const RAW_TITLES: McuTitle[] = [{
   runtimeMinutes: 400,
   importance: "optional",
   tags: ["street-level"],
-  releaseOrderIndex: 54,
+  releaseOrderIndex: 55,
   recommendedOrder: null,
   doomsdayRelevance: "low",
   isEssentialForDoomsday: false,
@@ -769,7 +873,7 @@ const RAW_TITLES: McuTitle[] = [{
   runtimeMinutes: 140,
   importance: "optional",
   tags: ["multiverse"],
-  releaseOrderIndex: 55,
+  releaseOrderIndex: 56,
   recommendedOrder: null,
   doomsdayRelevance: "low",
   isEssentialForDoomsday: false,
