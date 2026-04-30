@@ -1,8 +1,9 @@
 /**
  * Curated catalog — Road to Doomsday (editorial truth lives here).
  *
- * - Keep curated manually: importance, recommendedOrder, doomsdayRelevance, isEssentialForDoomsday, tags, notes, API ids.
- * - Optional poster/runtime overlays come only from MCUAPI mapping in the enrichment layer.
+ * - Keep curated manually: importance, recommendedOrder, doomsdayRelevance,
+ *   isEssentialForDoomsday, tags, notes, trailerUrl, imdbId, posterUrl, etc.
+ * - Posters/plots snapshots: OMDB_API_KEY + `npm run bundle:posters` → src/data/mcuOmdbBundle.generated.ts
  */
 import type { McuTitle } from "@/types/mcu";
 

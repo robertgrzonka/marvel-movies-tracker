@@ -34,21 +34,24 @@ npm run preview
 - Stats on the entire catalog vs. filtered card list.
 - **Export / import** JSON backups, “Unwatch Doomsday spine”, full reset — all with confirmations where destructive.
 
-Dataset comments and editorial tags live in **`src/data/mcuTitles.ts`** so you can adjust the roadmap without touching UI logic. That file is the **single source of truth** for curated fields such as **`recommendedOrder`**, **`importance`**, **`isEssentialForDoomsday`**, **`doomsdayRelevance`**, **`tags`**, **`notes`**, and optional **`mcuApiMovieId` / `mcuApiTvShowId`** so scripts/enrichment line up cleanly with [MCUAPI](https://github.com/AugustoMarcelo/mcuapi).
+Dataset comments and editorial tags live in **`src/data/mcuTitles.ts`** so you can adjust the roadmap without touching UI logic. That file is the **single source of truth** for curated fields such as **`recommendedOrder`**, **`importance`**, **`isEssentialForDoomsday`**, **`doomsdayRelevance`**, **`tags`**, **`notes`**, **`posterUrl`**, plus optional **`imdbId`** rows you want OMDb to resolve reliably.
+
+Poster images and synopsis text are **committed as a generated bundle** (`src/data/mcuOmdbBundle.generated.ts`). The SPA does **not** call OMDb at runtime — no API key shipped to the browser.
 
 Derived numbers (completion %, time estimates, etc.) live in **`src/utils/progress.ts`**.
 
-### MCUAPI enrichment (never required)
+### OMDb bundle (maintainers only)
 
-The UI may **quietly hydrate** posters, missing runtimes, short overviews, and phase hints via `src/services/mcuApi.ts` + `mcuApi.mapper.ts` (`useMcuCatalogEnrichment` in **`App.tsx`**). Rendering **never waits** on the remote API — if MCUAPI (`https://mcuapi.up.railway.app`) is unavailable, posters simply stay blank and your curated metadata remains visible.
-
-Maintainers can run:
+OMDb exposes poster URLs aligned with **IMDb** metadata. Regenerate locally when you edit catalog rows or refresh poster imagery:
 
 ```bash
-npm run sync:mcu-api
+export OMDB_API_KEY=<your-key>
+npm run bundle:posters
 ```
 
-This writes **`src/data/mcuApi.snapshot.local.json`** and **`src/data/mcu.enrichment.preview.local.json`** for manual review (`*.local.json` is gitignored). Set `MCU_API_FULL_SNAPSHOT=1` before the command to embed full payloads inside the snapshot for deeper diffs against their database.
+This rewrites **`src/data/mcuOmdbBundle.generated.ts`**. Rows with **`imdbId`** hit OMDb by id; rows without **`imdbId`** fall back to a title/year search (`t`/`y`). Commit the regenerated file once you validate the mappings.
+
+Set **`OMDB_API_KEY`** in the shell before `npm run bundle:posters` (`.env*` files are not auto-loaded unless you inject them yourself).
 
 ## Vercel
 
@@ -62,4 +65,4 @@ This writes **`src/data/mcuApi.snapshot.local.json`** and **`src/data/mcu.enrich
 
 6. Domain: add **`doomsday.theguys.dev`** in the project’s Domains UI and apply DNS instructions Vercel provides.
 
-No secrets or backend required for this build.
+No secrets or backend required for this build (OMDb bundle is checked in ahead of deploy).

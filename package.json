@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "sync:mcu-api": "tsx scripts/sync-mcu-api.ts"
+    "bundle:posters": "tsx scripts/bundle-posters-omdb.ts"
   },
   "dependencies": {
     "react": "^19.0.0",

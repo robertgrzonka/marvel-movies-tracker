@@ -1,10 +1,12 @@
 import { Badge, TagBadge } from "@/components/Badge";
-import type { McuTitle, McuTitleEnrichment, TitleProgress } from "@/types/mcu";
+import type { McuTitle, TitleProgress } from "@/types/mcu";
 import { formatApproxMinutes } from "@/utils/progress";
 import {
   isTitleWatchableNow,
   premiereTooltipFromISO,
 } from "@/utils/releaseEligibility";
+import { bundledSynopsisForTitle } from "@/utils/bundledSynopsis";
+import { resolvePosterUrl } from "@/utils/resolvePosterUrl";
 import type { ReactNode } from "react";
 import {
   useCallback,
@@ -34,7 +36,6 @@ function DetailRow(props: {
 
 export function TitleDetailDrawer(props: {
   title: McuTitle | null;
-  enrichment?: McuTitleEnrichment;
   progress: TitleProgress | null;
   open: boolean;
   onClose: () => void;
@@ -44,7 +45,6 @@ export function TitleDetailDrawer(props: {
 }): ReactNode {
   const {
     title,
-    enrichment,
     progress,
     open,
     onClose,
@@ -93,18 +93,18 @@ export function TitleDetailDrawer(props: {
 
   if (!title || !progress) return null;
 
-  const poster = enrichment?.posterUrl ?? title.posterUrl;
-  const effectiveRuntime =
-    enrichment?.runtimeMinutes ?? title.runtimeMinutes ?? undefined;
+  const poster = resolvePosterUrl(title);
+  const effectiveRuntime = title.runtimeMinutes ?? undefined;
   const runtimeLabel =
     effectiveRuntime !== undefined
       ? `${formatApproxMinutes(effectiveRuntime)} est.`
       : "—";
-  const phase = enrichment?.phase ?? title.phase;
+  const phase = title.phase;
   const releaseDay = title.releaseDateISO
     ? premiereTooltipFromISO(title.releaseDateISO)?.replace(/^Releases /, "")
     : null;
   const watchableNow = isTitleWatchableNow(title);
+  const synopsisBundled = bundledSynopsisForTitle(title.id);
 
   const ui = (
     <div className="fixed inset-0 z-[10001] flex justify-end">
@@ -145,12 +145,15 @@ export function TitleDetailDrawer(props: {
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
           {poster ? (
-            <div className="mb-5 overflow-hidden rounded-xl border border-zinc-700/50 bg-zinc-900 shadow-lg ring-1 ring-white/5">
-              <img
-                src={poster}
-                alt=""
-                className="aspect-[2/3] w-full object-cover object-top sm:aspect-video sm:max-h-56 sm:object-top"
-              />
+            <div className="mb-5 flex justify-center">
+              <div className="w-full max-w-[220px] overflow-hidden rounded-xl border border-zinc-700/50 bg-zinc-900 shadow-lg ring-1 ring-white/5">
+                <img
+                  src={poster}
+                  alt=""
+                  decoding="async"
+                  className="aspect-[2/3] h-auto w-full object-cover object-center"
+                />
+              </div>
             </div>
           ) : null}
 
@@ -220,13 +223,13 @@ export function TitleDetailDrawer(props: {
             </section>
           ) : null}
 
-          {enrichment?.overviewSnippet ? (
+          {synopsisBundled ? (
             <section className="mb-6">
               <h3 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                Synopsis (MCUAPI)
+                Synopsis (OMDb)
               </h3>
               <p className="mt-2 text-sm italic leading-relaxed text-zinc-400">
-                {enrichment.overviewSnippet}…
+                {synopsisBundled}…
               </p>
             </section>
           ) : null}
@@ -310,9 +313,9 @@ export function TitleDetailDrawer(props: {
                 onClick={onToggleWatched}
                 className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 ${
                   progress.watched
-                    ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-50"
+                    ? "cursor-pointer border-emerald-500/60 bg-emerald-500/15 text-emerald-50"
                     : watchableNow
-                      ? "border-zinc-600/60 bg-black/40 text-zinc-100 hover:border-zinc-500"
+                      ? "cursor-pointer border-zinc-600/60 bg-black/40 text-zinc-100 hover:border-zinc-500"
                       : "cursor-not-allowed border-zinc-800/60 bg-black/25 text-zinc-500 opacity-70"
                 }`}
               >
@@ -328,7 +331,7 @@ export function TitleDetailDrawer(props: {
                     : "Add to favorites"
                 }
                 onClick={onToggleFavorite}
-                className={`inline-flex min-h-[42px] min-w-[48px] items-center justify-center rounded-xl border px-4 text-xl transition focus-visible:ring-2 ${
+                className={`inline-flex min-h-[42px] min-w-[48px] cursor-pointer items-center justify-center rounded-xl border px-4 text-xl transition focus-visible:ring-2 ${
                   progress.favorite
                     ? "border-amber-500/65 bg-amber-500/12 text-amber-100"
                     : "border-zinc-600/60 bg-black/40 text-zinc-400 hover:text-zinc-200"
@@ -347,8 +350,8 @@ export function TitleDetailDrawer(props: {
                 !progress.watched
                   ? "cursor-not-allowed border-zinc-800/55 text-zinc-600 opacity-60"
                   : progress.rewatch
-                    ? "border-sky-500/55 bg-sky-950/45 text-sky-100 hover:border-sky-400/70"
-                    : "border-zinc-600/60 bg-black/40 text-zinc-200 hover:border-zinc-500"
+                    ? "cursor-pointer border-sky-500/55 bg-sky-950/45 text-sky-100 hover:border-sky-400/70"
+                    : "cursor-pointer border-zinc-600/60 bg-black/40 text-zinc-200 hover:border-zinc-500"
               }`}
             >
               {progress.rewatch ? "Rewatch queued" : "Plan rewatch"}

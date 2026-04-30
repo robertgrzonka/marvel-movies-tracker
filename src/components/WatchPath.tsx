@@ -2,20 +2,19 @@ import { TitleCard } from "@/components/TitleCard";
 import { TitleDetailDrawer } from "@/components/TitleDetailDrawer";
 import { MCU_TITLES } from "@/data/mcuTitles";
 import type { UseWatchProgress } from "@/hooks/useWatchProgress";
-import type { McuTitle, McuTitleEnrichment } from "@/types/mcu";
+import type { McuTitle } from "@/types/mcu";
 import { isTitleWatchableNow } from "@/utils/releaseEligibility";
 import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
 
 export function WatchPath(props: {
   titles: readonly McuTitle[];
-  enrichmentById?: Readonly<Record<string, McuTitleEnrichment>>;
   progressApi: Pick<
     UseWatchProgress,
     "get" | "toggleWatched" | "toggleRewatch" | "toggleFavorite"
   >;
 }): ReactNode {
-  const { titles, progressApi, enrichmentById } = props;
+  const { titles, progressApi } = props;
   const [drawerId, setDrawerId] = useState<string | null>(null);
 
   const drawerTitle = useMemo(
@@ -53,7 +52,6 @@ export function WatchPath(props: {
             <li key={t.id} className="flex h-full min-h-0">
               <TitleCard
                 title={t}
-                enrichment={enrichmentById?.[t.id]}
                 progress={progressApi.get(t.id)}
                 onOpenDetails={() => setDrawerId(t.id)}
                 onToggleWatched={() => {
@@ -71,11 +69,6 @@ export function WatchPath(props: {
       <TitleDetailDrawer
         open={drawerOpen}
         title={drawerOpen ? drawerTitle : null}
-        enrichment={
-          drawerOpen && drawerTitle
-            ? enrichmentById?.[drawerTitle.id]
-            : undefined
-        }
         progress={drawerOpen ? drawerProgress : null}
         onClose={() => setDrawerId(null)}
         onToggleWatched={progressForDrawerWatched}

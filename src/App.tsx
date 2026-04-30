@@ -6,7 +6,6 @@ import { ProgressTools } from "@/components/ProgressTools";
 import { StatsSection } from "@/components/StatsSection";
 import { WatchPath } from "@/components/WatchPath";
 import { MCU_TITLES } from "@/data/mcuTitles";
-import { useMcuCatalogEnrichment } from "@/hooks/useMcuCatalogEnrichment";
 import { useWatchProgress } from "@/hooks/useWatchProgress";
 import { applyFilters, type FilterState } from "@/lib/filterTitles";
 import { computeStats, sortTitles } from "@/utils/progress";
@@ -26,7 +25,6 @@ const INITIAL_FILTERS: FilterState = {
 
 export default function App() {
   const progressApi = useWatchProgress();
-  const mcuEnrichment = useMcuCatalogEnrichment();
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
 
   const stats = useMemo(
@@ -64,11 +62,7 @@ export default function App() {
             onChange={setFilters}
             resultCount={visibleTitles.length}
           />
-          <WatchPath
-            titles={visibleTitles}
-            enrichmentById={mcuEnrichment}
-            progressApi={progressApi}
-          />
+          <WatchPath titles={visibleTitles} progressApi={progressApi} />
         </section>
         <ProgressTools progressApi={progressApi} />
       </main>

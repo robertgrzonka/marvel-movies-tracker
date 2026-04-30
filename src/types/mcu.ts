@@ -4,7 +4,7 @@ export type McuType = "movie" | "series" | "special";
 /** Curator importance — badges and “importance” filter (editorial tier). */
 export type McuImportance = "essential" | "recommended" | "optional";
 
-/** Curator judgement of how tightly a title relates to the Doomsday storyline. Not from MCU API. */
+/** Curator judgement of how tightly a title relates to the Doomsday storyline. */
 export type DoomsdayRelevance = "pillar" | "high" | "supporting" | "low";
 
 /**
@@ -26,7 +26,7 @@ export type McuTag =
   | "secret-wars-setup"
   | (string & {});
 
-/** Canonical rows used by the app — manual curation owns path + editorial fields; API may hydrate metadata only elsewhere. */
+/** Canonical rows used by the app — manual curation owns path + editorial fields. */
 export interface McuTitle {
   readonly id: string;
   readonly title: string;
@@ -76,9 +76,6 @@ export interface McuTitle {
    * Not derived from MCU API — can diverge from `importance` when you want narrower metrics.
    */
   readonly isEssentialForDoomsday: boolean;
-  /** Optional mapping for enrichment / scripts — MCU API `/movies/:id`. */
-  readonly mcuApiMovieId?: number;
-  readonly mcuApiTvShowId?: number;
 }
 
 /** Per-title user state persisted to localStorage. */
@@ -102,12 +99,4 @@ export interface ExportedProgress {
   version: 1;
   savedAt: string;
   progress: ProgressMap;
-}
-
-/** Optional metadata merged onto catalog rows — never dictates curated editorial fields at runtime build. */
-export interface McuTitleEnrichment {
-  runtimeMinutes?: number;
-  posterUrl?: string;
-  phase?: number;
-  overviewSnippet?: string;
 }

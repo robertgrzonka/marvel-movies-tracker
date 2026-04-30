@@ -4,23 +4,21 @@ import {
   premiereTooltipFromISO,
 } from "@/utils/releaseEligibility";
 import { formatApproxMinutes } from "@/utils/progress";
-import type { McuTitle, McuTitleEnrichment, TitleProgress } from "@/types/mcu";
+import { bundledSynopsisForTitle } from "@/utils/bundledSynopsis";
+import { resolvePosterUrl } from "@/utils/resolvePosterUrl";
+import type { McuTitle, TitleProgress } from "@/types/mcu";
 import type { ReactNode } from "react";
 
-function resolveCardSurfaceBlurb(
-  title: McuTitle,
-  enrichment?: McuTitleEnrichment,
-): string {
+function resolveCardSurfaceBlurb(title: McuTitle): string {
   const n = title.notes?.trim();
   if (n) return n;
-  const plot = enrichment?.overviewSnippet?.trim();
+  const plot = bundledSynopsisForTitle(title.id);
   if (plot) return plot;
   return title.whyEssential?.trim() ?? "";
 }
 
 export function TitleCard(props: {
   title: McuTitle;
-  enrichment?: McuTitleEnrichment;
   progress: TitleProgress;
   onOpenDetails: () => void;
   onToggleWatched: () => void;
@@ -29,7 +27,6 @@ export function TitleCard(props: {
 }): ReactNode {
   const {
     title,
-    enrichment,
     progress,
     onOpenDetails,
     onToggleWatched,
@@ -37,14 +34,13 @@ export function TitleCard(props: {
     onToggleFavorite,
   } = props;
 
-  const effectiveRuntime =
-    enrichment?.runtimeMinutes ?? title.runtimeMinutes ?? undefined;
+  const effectiveRuntime = title.runtimeMinutes ?? undefined;
   const runtime =
     effectiveRuntime !== undefined
       ? formatApproxMinutes(effectiveRuntime)
       : "—";
 
-  const poster = enrichment?.posterUrl ?? title.posterUrl;
+  const poster = resolvePosterUrl(title);
 
   const pathPosition =
     title.recommendedOrder !== null
@@ -52,7 +48,7 @@ export function TitleCard(props: {
       : "Off-path title";
 
   const watchableNow = isTitleWatchableNow(title);
-  const cardBlurb = resolveCardSurfaceBlurb(title, enrichment);
+  const cardBlurb = resolveCardSurfaceBlurb(title);
   const watchedHint =
     !progress.watched && !watchableNow
       ? title.releaseDateISO
@@ -62,7 +58,7 @@ export function TitleCard(props: {
 
   return (
     <article
-      className={`group flex h-full w-full min-h-0 flex-col rounded-2xl border bg-[var(--color-dd-surface)]/70 shadow-lg shadow-black/25 ring-1 ring-white/5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--color-dd-accent)]/45 hover:ring-[var(--color-dd-accent)]/25 ${
+      className={`group flex h-full w-full min-h-0 flex-col rounded-2xl border bg-[var(--color-dd-surface)]/70 shadow-lg shadow-black/25 ring-1 ring-white/5 backdrop-blur-md transition-[border-color,box-shadow,ring-color] duration-200 hover:border-[var(--color-dd-accent)]/45 hover:shadow-xl hover:shadow-black/30 hover:ring-[var(--color-dd-accent)]/25 ${
         progress.watched
           ? "border-emerald-500/35"
           : "border-[var(--color-dd-border)]"
@@ -106,7 +102,7 @@ export function TitleCard(props: {
               </div>
               <div
                 role="group"
-                aria-label={`MCU phase ${enrichment?.phase ?? title.phase}`}
+                aria-label={`MCU phase ${title.phase}`}
                 className="shrink-0 rounded-md border border-zinc-700/50 bg-black/30 px-2 py-1 text-center"
               >
                 <span
@@ -119,7 +115,7 @@ export function TitleCard(props: {
                   aria-hidden
                   className="font-display text-sm font-bold tabular-nums text-zinc-100"
                 >
-                  {enrichment?.phase ?? title.phase}
+                  {title.phase}
                 </span>
               </div>
             </header>
@@ -177,9 +173,9 @@ export function TitleCard(props: {
             onClick={onToggleWatched}
             className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition focus-visible:ring-2 ${
               progress.watched
-                ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-50"
+                ? "cursor-pointer border-emerald-500/60 bg-emerald-500/15 text-emerald-50"
                 : watchableNow
-                  ? "border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500"
+                  ? "cursor-pointer border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500"
                   : "cursor-not-allowed border-zinc-800/60 bg-black/20 text-zinc-500 opacity-70"
             }`}
           >
@@ -207,7 +203,7 @@ export function TitleCard(props: {
               progress.favorite ? "Remove from favorites" : "Add to favorites"
             }
             onClick={onToggleFavorite}
-            className={`inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-xl border px-3 text-lg transition focus-visible:ring-2 ${
+            className={`inline-flex min-h-[40px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border px-3 text-lg transition focus-visible:ring-2 ${
               progress.favorite
                 ? "border-amber-500/65 bg-amber-500/12 text-amber-100"
                 : "border-zinc-600/60 bg-black/30 text-zinc-400 hover:text-zinc-200"
@@ -232,8 +228,8 @@ export function TitleCard(props: {
             !progress.watched
               ? "cursor-not-allowed border-zinc-800/60 bg-transparent text-zinc-600 opacity-60"
               : progress.rewatch
-                ? "border-sky-500/55 bg-sky-950/55 text-sky-100 hover:border-sky-400/70"
-                : "border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500 hover:text-white"
+                ? "cursor-pointer border-sky-500/55 bg-sky-950/55 text-sky-100 hover:border-sky-400/70"
+                : "cursor-pointer border-zinc-600/60 bg-black/30 text-zinc-200 hover:border-zinc-500 hover:text-white"
           }`}
         >
           {progress.rewatch ? "Rewatch queued" : "Plan rewatch"}
