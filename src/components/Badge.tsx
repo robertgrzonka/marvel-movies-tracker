@@ -1,4 +1,5 @@
 import type {
+  DoomsdayRelevance,
   McuImportance,
   McuTag,
   McuType,
@@ -41,16 +42,43 @@ const TYPE_UI: Record<McuType, { label: string; className: string }> = {
   },
 };
 
+/** Curator “Doomsday tie-in” strength — not from MCU API. */
+const RELEVANCE_UI: Record<
+  DoomsdayRelevance,
+  { label: string; className: string }
+> = {
+  pillar: {
+    label: "Core spine",
+    className:
+      "border-red-500/40 bg-red-950/40 text-red-100",
+  },
+  high: {
+    label: "Strong tie-in",
+    className: "border-rose-500/35 bg-rose-950/35 text-rose-100",
+  },
+  supporting: {
+    label: "Supporting",
+    className: "border-zinc-500/40 bg-zinc-900/50 text-zinc-300",
+  },
+  low: {
+    label: "Low tie-in",
+    className: "border-zinc-600/30 bg-zinc-900/30 text-zinc-500",
+  },
+};
+
 type BadgeProps =
   | { variant: "importance"; importance: McuImportance }
-  | { variant: "type"; kind: McuType };
+  | { variant: "type"; kind: McuType }
+  | { variant: "doomsday"; relevance: DoomsdayRelevance };
 
-/** Small pill for importance / catalog type labels. */
+/** Small pill for importance / catalog type / doomsday relevance. */
 export function Badge(props: BadgeProps): ReactNode {
   const spec =
     props.variant === "importance"
       ? IMPORTANCE_UI[props.importance]
-      : TYPE_UI[props.kind];
+      : props.variant === "type"
+        ? TYPE_UI[props.kind]
+        : RELEVANCE_UI[props.relevance];
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${spec.className}`}

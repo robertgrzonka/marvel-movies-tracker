@@ -32,9 +32,23 @@ npm run preview
 - **Watch path**: cards with watched / favorite / rewatch toggles (`aria-pressed` on toggle-style buttons), badges, phase, tags.
 - Filters: watch status, format, importance, multiverse-only, curated **recommended path**, search, sort modes (release / recommended / phase).
 - Stats on the entire catalog vs. filtered card list.
-- **Export / import** JSON backups, essentials reset, full reset — all with confirmations where destructive.
+- **Export / import** JSON backups, “Unwatch Doomsday spine”, full reset — all with confirmations where destructive.
 
-Dataset comments and editorial tags live in **`src/data/mcuTitles.ts`** so you can adjust the roadmap without touching UI logic.
+Dataset comments and editorial tags live in **`src/data/mcuTitles.ts`** so you can adjust the roadmap without touching UI logic. That file is the **single source of truth** for curated fields such as **`recommendedOrder`**, **`importance`**, **`isEssentialForDoomsday`**, **`doomsdayRelevance`**, **`tags`**, **`notes`**, and optional **`mcuApiMovieId` / `mcuApiTvShowId`** so scripts/enrichment line up cleanly with [MCUAPI](https://github.com/AugustoMarcelo/mcuapi).
+
+Derived numbers (completion %, time estimates, etc.) live in **`src/utils/progress.ts`**.
+
+### MCUAPI enrichment (never required)
+
+The UI may **quietly hydrate** posters, missing runtimes, short overviews, and phase hints via `src/services/mcuApi.ts` + `mcuApi.mapper.ts` (`useMcuCatalogEnrichment` in **`App.tsx`**). Rendering **never waits** on the remote API — if MCUAPI (`https://mcuapi.up.railway.app`) is unavailable, posters simply stay blank and your curated metadata remains visible.
+
+Maintainers can run:
+
+```bash
+npm run sync:mcu-api
+```
+
+This writes **`src/data/mcuApi.snapshot.local.json`** and **`src/data/mcu.enrichment.preview.local.json`** for manual review (`*.local.json` is gitignored). Set `MCU_API_FULL_SNAPSHOT=1` before the command to embed full payloads inside the snapshot for deeper diffs against their database.
 
 ## Vercel
 

@@ -1,6 +1,6 @@
 import { Countdown } from "@/components/Countdown";
 import { ProgressSummary } from "@/components/ProgressSummary";
-import type { WatchStats } from "@/lib/stats";
+import type { WatchStats } from "@/utils/progress";
 import type { ReactNode } from "react";
 
 export function Hero({ stats }: { stats: WatchStats }): ReactNode {

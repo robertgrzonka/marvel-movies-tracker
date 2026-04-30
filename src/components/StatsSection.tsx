@@ -1,4 +1,4 @@
-import { formatApproxMinutes, type WatchStats } from "@/lib/stats";
+import { formatApproxMinutes, type WatchStats } from "@/utils/progress";
 import type { ReactNode } from "react";
 
 /** Compact stats strip referencing the full curated catalog (not only visible filters). */
@@ -26,7 +26,7 @@ export function StatsSection({ stats }: { stats: WatchStats }): ReactNode {
           value={`${stats.completionPercent}%`}
         />
         <StatItem
-          label="Essentials done"
+          label="Doomsday spine"
           value={`${stats.essentialWatched}/${stats.essentialTotal}`}
         />
         <StatItem

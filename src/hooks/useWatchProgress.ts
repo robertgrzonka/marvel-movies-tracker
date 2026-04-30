@@ -96,9 +96,14 @@ export function useWatchProgress(): UseWatchProgress {
     (id: string) =>
       update((prev) => {
         const cur = prev[id] ?? { ...DEFAULT };
+        const watched = !cur.watched;
         return {
           ...prev,
-          [id]: { ...cur, watched: !cur.watched },
+          [id]: {
+            ...cur,
+            watched,
+            rewatch: watched ? cur.rewatch : false,
+          },
         };
       }),
     [update],
@@ -108,6 +113,7 @@ export function useWatchProgress(): UseWatchProgress {
     (id: string) =>
       update((prev) => {
         const cur = prev[id] ?? { ...DEFAULT };
+        if (!cur.watched) return prev;
         return {
           ...prev,
           [id]: { ...cur, rewatch: !cur.rewatch },
@@ -131,7 +137,7 @@ export function useWatchProgress(): UseWatchProgress {
   const setAllEssentialsUnwatched = useCallback(() => {
     update((prev) => {
       const essentialIds = new Set(
-        MCU_TITLES.filter((t) => t.importance === "essential").map((t) => t.id),
+        MCU_TITLES.filter((t) => t.isEssentialForDoomsday).map((t) => t.id),
       );
       const next: ProgressMap = { ...prev };
       for (const id of essentialIds) {

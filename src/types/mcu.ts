@@ -1,8 +1,11 @@
 /** Kind of MCU title for filtering and badges. */
 export type McuType = "movie" | "series" | "special";
 
-/** Curator importance — drives “essential only” filters and summaries. */
+/** Curator importance — badges and “importance” filter (editorial tier). */
 export type McuImportance = "essential" | "recommended" | "optional";
+
+/** Curator judgement of how tightly a title relates to the Doomsday storyline. Not from MCU API. */
+export type DoomsdayRelevance = "pillar" | "high" | "supporting" | "low";
 
 /**
  * Loose tag vocabulary for thematic filters.
@@ -23,32 +26,41 @@ export type McuTag =
   | "secret-wars-setup"
   | (string & {});
 
-/** Static catalog row — immutable app data. */
+/** Canonical rows used by the app — manual curation owns path + editorial fields; API may hydrate metadata only elsewhere. */
 export interface McuTitle {
   readonly id: string;
   readonly title: string;
   readonly releaseYear: number;
   readonly type: McuType;
-  /** MCU saga phase number (approximate for shows). */
+  /** MCU saga phase number (approximate for Disney+ originals). */
   readonly phase: number;
   readonly runtimeMinutes?: number;
   readonly posterUrl?: string;
   readonly disneyPlusUrl?: string;
   readonly importance: McuImportance;
   readonly tags: readonly McuTag[];
-  /** Lower = earlier in calendar release order (for sorting). */
+  /** Lower = earlier in calendar release order (for sorting “release”). */
   readonly releaseOrderIndex: number;
   /**
-   * Position on the curated “Road to Doomsday” list.
-   * `null` = not part of the recommended path (still listed in full catalog).
+   * Manual curated spine order toward Avengers: Doomsday.
+   * `null` = not part of the recommended Road to Doomsday path filter.
    */
-  readonly recommendedPathOrder: number | null;
+  readonly recommendedOrder: number | null;
+  readonly notes?: string;
+  readonly doomsdayRelevance: DoomsdayRelevance;
+  /**
+   * Titles flagged here drive “essential spine” KPIs and “mark essentials unwatched”.
+   * Not derived from MCU API — can diverge from `importance` when you want narrower metrics.
+   */
+  readonly isEssentialForDoomsday: boolean;
+  /** Optional mapping for enrichment / scripts — MCU API `/movies/:id`. */
+  readonly mcuApiMovieId?: number;
+  readonly mcuApiTvShowId?: number;
 }
 
 /** Per-title user state persisted to localStorage. */
 export interface TitleProgress {
   watched: boolean;
-  /** User plans a rewatch — optional, does not unmark watched. */
   rewatch: boolean;
   favorite: boolean;
 }
@@ -59,8 +71,6 @@ export type StatusFilter = "all" | "watched" | "unwatched";
 
 export type TypeFilter = "all" | "movie" | "series" | "special";
 
-export type ImportanceFilter = "all" | "essential" | "recommended" | "optional";
-
 export type SortMode = "release" | "recommended" | "phase";
 
 export const STORAGE_KEY = "road-to-doomsday-progress-v1";
@@ -69,4 +79,12 @@ export interface ExportedProgress {
   version: 1;
   savedAt: string;
   progress: ProgressMap;
+}
+
+/** Optional metadata merged onto catalog rows — never dictates curated editorial fields at runtime build. */
+export interface McuTitleEnrichment {
+  runtimeMinutes?: number;
+  posterUrl?: string;
+  phase?: number;
+  overviewSnippet?: string;
 }

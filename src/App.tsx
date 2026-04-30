@@ -6,16 +6,19 @@ import { ProgressTools } from "@/components/ProgressTools";
 import { StatsSection } from "@/components/StatsSection";
 import { WatchPath } from "@/components/WatchPath";
 import { MCU_TITLES } from "@/data/mcuTitles";
+import { useMcuCatalogEnrichment } from "@/hooks/useMcuCatalogEnrichment";
 import { useWatchProgress } from "@/hooks/useWatchProgress";
 import { applyFilters, type FilterState } from "@/lib/filterTitles";
-import { computeStats, sortTitles } from "@/lib/stats";
+import { computeStats, sortTitles } from "@/utils/progress";
 import { useMemo, useState } from "react";
 
 const INITIAL_FILTERS: FilterState = {
   searchQuery: "",
   status: "all",
   type: "all",
-  importance: "all",
+  importanceTiers: [],
+  rewatchQueueOnly: false,
+  favoritesOnly: false,
   multiverseOnly: false,
   recommendedPathOnly: false,
   sort: "recommended",
@@ -23,6 +26,7 @@ const INITIAL_FILTERS: FilterState = {
 
 export default function App() {
   const progressApi = useWatchProgress();
+  const mcuEnrichment = useMcuCatalogEnrichment();
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
 
   const stats = useMemo(
@@ -48,17 +52,23 @@ export default function App() {
             >
               Watch path
             </h2>
-            <p className="max-w-md text-sm text-zinc-500">
-              Curate your Multiverse marathon — progress saves locally in your
-              browser.
-            </p>
+            <div className="max-w-full min-w-0 shrink overflow-x-auto sm:max-w-md">
+              <p className="text-nowrap text-sm text-zinc-500 sm:text-base">
+                Curate your Multiverse marathon — progress saves locally in your
+                browser.
+              </p>
+            </div>
           </div>
           <Filters
             value={filters}
             onChange={setFilters}
             resultCount={visibleTitles.length}
           />
-          <WatchPath titles={visibleTitles} progressApi={progressApi} />
+          <WatchPath
+            titles={visibleTitles}
+            enrichmentById={mcuEnrichment}
+            progressApi={progressApi}
+          />
         </section>
         <ProgressTools progressApi={progressApi} />
       </main>

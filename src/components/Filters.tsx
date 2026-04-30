@@ -1,6 +1,8 @@
+import { FilterDropdown } from "@/components/FilterDropdown";
+import { ImportanceTierDropdown } from "@/components/ImportanceTierDropdown";
 import type { FilterState } from "@/lib/filterTitles";
 import type {
-  ImportanceFilter,
+  McuImportance,
   SortMode,
   StatusFilter,
   TypeFilter,
@@ -52,7 +54,7 @@ export function Filters(props: {
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <FilterSelect
+        <FilterDropdown
           id="filter-status"
           label="Watch status"
           value={value.status}
@@ -63,7 +65,7 @@ export function Filters(props: {
             { value: "unwatched", label: "Not watched" },
           ]}
         />
-        <FilterSelect
+        <FilterDropdown
           id="filter-type"
           label="Format"
           value={value.type}
@@ -75,19 +77,15 @@ export function Filters(props: {
             { value: "special", label: "Specials only" },
           ]}
         />
-        <FilterSelect
+        <ImportanceTierDropdown
           id="filter-importance"
-          label="Importance"
-          value={value.importance}
-          onChange={(v) => patch({ importance: v as ImportanceFilter })}
-          options={[
-            { value: "all", label: "All tiers" },
-            { value: "essential", label: "Essential only" },
-            { value: "recommended", label: "Recommended only" },
-            { value: "optional", label: "Optional only" },
-          ]}
+          label="Importance (multi)"
+          value={value.importanceTiers}
+          onChange={(tiers: readonly McuImportance[]) =>
+            patch({ importanceTiers: [...tiers] })
+          }
         />
-        <FilterSelect
+        <FilterDropdown
           id="filter-sort"
           label="Sort by"
           value={value.sort}
@@ -99,6 +97,28 @@ export function Filters(props: {
           ]}
         />
       </div>
+
+      <fieldset className="mt-6 border border-zinc-700/35 rounded-xl p-4">
+        <legend className="px-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Your progress
+        </legend>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ToggleRow
+            id="toggle-rewatch-queue"
+            label="Rewatch queue only"
+            checked={value.rewatchQueueOnly}
+            onChange={(c) => patch({ rewatchQueueOnly: c })}
+            hint="Titles you marked with Plan rewatch."
+          />
+          <ToggleRow
+            id="toggle-favorites-only"
+            label="Favorites only"
+            checked={value.favoritesOnly}
+            onChange={(c) => patch({ favoritesOnly: c })}
+            hint="Starred titles from the catalog."
+          />
+        </div>
+      </fieldset>
 
       <fieldset className="mt-6 border border-zinc-700/35 rounded-xl p-4">
         <legend className="px-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
@@ -124,36 +144,7 @@ export function Filters(props: {
   );
 }
 
-function FilterSelect(props: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: readonly { value: string; label: string }[];
-}): ReactNode {
-  return (
-    <div className="space-y-2">
-      <label
-        htmlFor={props.id}
-        className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
-      >
-        {props.label}
-      </label>
-      <select
-        id={props.id}
-        value={props.value}
-        onChange={(e) => props.onChange(e.target.value)}
-        className="w-full rounded-xl border border-zinc-600/50 bg-black/35 px-3 py-2.5 text-sm text-zinc-100 focus:border-[var(--color-dd-accent)]"
-      >
-        {props.options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
+
 
 function ToggleRow(props: {
   id: string;

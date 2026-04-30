@@ -1,16 +1,17 @@
 import { TitleCard } from "@/components/TitleCard";
 import type { UseWatchProgress } from "@/hooks/useWatchProgress";
-import type { McuTitle } from "@/types/mcu";
+import type { McuTitle, McuTitleEnrichment } from "@/types/mcu";
 import type { ReactNode } from "react";
 
 export function WatchPath(props: {
   titles: readonly McuTitle[];
+  enrichmentById?: Readonly<Record<string, McuTitleEnrichment>>;
   progressApi: Pick<
     UseWatchProgress,
     "get" | "toggleWatched" | "toggleRewatch" | "toggleFavorite"
   >;
 }): ReactNode {
-  const { titles, progressApi } = props;
+  const { titles, progressApi, enrichmentById } = props;
 
   if (titles.length === 0) {
     return (
@@ -27,11 +28,12 @@ export function WatchPath(props: {
   }
 
   return (
-    <ul className="grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid list-none auto-rows-fr gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
       {titles.map((t) => (
-        <li key={t.id}>
+        <li key={t.id} className="flex h-full min-h-0">
           <TitleCard
             title={t}
+            enrichment={enrichmentById?.[t.id]}
             progress={progressApi.get(t.id)}
             onToggleWatched={() => progressApi.toggleWatched(t.id)}
             onToggleFavorite={() => progressApi.toggleFavorite(t.id)}

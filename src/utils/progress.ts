@@ -11,6 +11,7 @@ export interface WatchStats {
   watchedCount: number;
   remainingCount: number;
   completionPercent: number;
+  /** Counts titles with `isEssentialForDoomsday`. */
   essentialTotal: number;
   essentialWatched: number;
   essentialRemaining: number;
@@ -44,7 +45,7 @@ export function computeStats(
       watchedCount++;
       estimatedMinutesWatched += runtime;
     }
-    if (t.importance === "essential") {
+    if (t.isEssentialForDoomsday) {
       essentialTotal++;
       if (p.watched) essentialWatched++;
     }
@@ -73,7 +74,6 @@ export function computeStats(
   };
 }
 
-/** Format approximate watch time as “12h 30m” or “—” when unknown totals are zero. */
 export function formatApproxMinutes(totalMinutes: number): string {
   if (totalMinutes <= 0) return "—";
   const h = Math.floor(totalMinutes / 60);
@@ -82,7 +82,10 @@ export function formatApproxMinutes(totalMinutes: number): string {
   return `${h}h${m ? ` ${m}m` : ""}`;
 }
 
-export function sortTitles(list: readonly McuTitle[], mode: SortMode): McuTitle[] {
+export function sortTitles(
+  list: readonly McuTitle[],
+  mode: SortMode,
+): McuTitle[] {
   const out = [...list];
   switch (mode) {
     case "phase":
@@ -93,10 +96,8 @@ export function sortTitles(list: readonly McuTitle[], mode: SortMode): McuTitle[
       break;
     case "recommended":
       out.sort((a, b) => {
-        const ao =
-          a.recommendedPathOrder === null ? Infinity : a.recommendedPathOrder;
-        const bo =
-          b.recommendedPathOrder === null ? Infinity : b.recommendedPathOrder;
+        const ao = a.recommendedOrder === null ? Infinity : a.recommendedOrder;
+        const bo = b.recommendedOrder === null ? Infinity : b.recommendedOrder;
         const ro = ao - bo;
         return ro !== 0 ? ro : a.releaseOrderIndex - b.releaseOrderIndex;
       });
@@ -112,7 +113,6 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-/** Validate imported JSON shape from backups / clipboard. */
 export function parseExportedProgress(raw: unknown): {
   ok: true;
   progress: ProgressMap;

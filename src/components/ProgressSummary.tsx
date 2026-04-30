@@ -1,4 +1,4 @@
-import { formatApproxMinutes, type WatchStats } from "@/lib/stats";
+import { formatApproxMinutes, type WatchStats } from "@/utils/progress";
 import type { ReactNode } from "react";
 
 export function ProgressSummary({ stats }: { stats: WatchStats }): ReactNode {
@@ -19,9 +19,9 @@ export function ProgressSummary({ stats }: { stats: WatchStats }): ReactNode {
         hint="Titles left in this list"
       />
       <StatCard
-        label="Essential complete"
+        label="Doomsday spine"
         value={`${stats.essentialWatched}/${stats.essentialTotal}`}
-        hint="Curated must-watch bucket"
+        hint="Titles flagged isEssentialForDoomsday in data"
       />
       <StatCard
         label="Approx. time left"

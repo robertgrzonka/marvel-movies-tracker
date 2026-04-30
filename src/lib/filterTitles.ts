@@ -1,27 +1,38 @@
 import type {
-  ImportanceFilter,
+  McuImportance,
   McuTitle,
   ProgressMap,
   SortMode,
   StatusFilter,
   TypeFilter,
 } from "@/types/mcu";
-import { getProgressOrDefault } from "@/lib/stats";
+import { getProgressOrDefault } from "@/utils/progress";
 
 export interface FilterState {
   searchQuery: string;
   status: StatusFilter;
   type: TypeFilter;
-  importance: ImportanceFilter;
-  /** Only titles tagged `multiverse`. */
+  /** Empty OR all keys selected = treat as „all tiers”; otherwise inclusion filter. */
+  importanceTiers: readonly McuImportance[];
+  /** Progress: only titles marked for rewatch (implies watched in app logic). */
+  rewatchQueueOnly: boolean;
+  /** Progress: only starred / favorite titles. */
+  favoritesOnly: boolean;
   multiverseOnly: boolean;
-  /** Only titles on the curated recommended path. */
   recommendedPathOnly: boolean;
   sort: SortMode;
 }
 
 function normalize(s: string): string {
   return s.trim().toLowerCase();
+}
+
+/** All keys present (or empty selection) = treat as no tier filter. */
+function isFullTierSelection(selection: readonly McuImportance[]): boolean {
+  const s = new Set(selection);
+  if (s.size === 0) return true;
+  const all: McuImportance[] = ["essential", "recommended", "optional"];
+  return all.every((k) => s.has(k));
 }
 
 export function applyFilters(
@@ -42,13 +53,22 @@ export function applyFilters(
 
     if (f.type !== "all" && t.type !== f.type) return false;
 
-    if (f.importance !== "all" && t.importance !== f.importance) return false;
+    if (
+      !isFullTierSelection(f.importanceTiers) &&
+      !f.importanceTiers.includes(t.importance)
+    ) {
+      return false;
+    }
 
     if (f.multiverseOnly && !t.tags.includes("multiverse")) return false;
 
-    if (f.recommendedPathOnly && t.recommendedPathOrder === null) {
+    if (f.recommendedPathOnly && t.recommendedOrder === null) {
       return false;
     }
+
+    const p = getProgressOrDefault(progress, t.id);
+    if (f.rewatchQueueOnly && !p.rewatch) return false;
+    if (f.favoritesOnly && !p.favorite) return false;
 
     return true;
   });

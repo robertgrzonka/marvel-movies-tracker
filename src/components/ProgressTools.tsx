@@ -1,4 +1,4 @@
-import { parseExportedProgress } from "@/lib/stats";
+import { parseExportedProgress } from "@/utils/progress";
 import type { UseWatchProgress } from "@/hooks/useWatchProgress";
 import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 
@@ -65,11 +65,11 @@ export function ProgressTools(props: {
   const confirmEssentials = () => {
     if (
       window.confirm(
-        "Mark every essential title as not watched? Favorites and rewatch flags stay as they are.",
+        "Mark every Doomsday spine title (isEssentialForDoomsday) as not watched? Favorites and rewatch flags stay unchanged.",
       )
     ) {
       progressApi.setAllEssentialsUnwatched();
-      setMessage("Essential titles marked unwatched.");
+      setMessage("Doomsday spine titles marked unwatched.");
       window.setTimeout(() => setMessage(null), 4000);
     }
   };
@@ -106,7 +106,7 @@ export function ProgressTools(props: {
           onClick={confirmEssentials}
           className="rounded-xl border border-amber-500/35 bg-amber-500/5 px-4 py-2 text-sm font-semibold text-amber-100 hover:border-amber-400/55"
         >
-          Unwatch essentials
+          Unwatch Doomsday spine
         </button>
         <button
           type="button"
